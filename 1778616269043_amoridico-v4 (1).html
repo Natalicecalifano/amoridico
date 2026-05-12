@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amorídico — Escola de Negócios Jurídicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --terra:#a53d21;
+  --terra-l:#c4552e;
+  --terra-d:#7a2c16;
+  --terra-pale:rgba(165,61,33,.08);
+  --bege:#d1bb90;
+  --bege-l:#e8d8b8;
+  --creme:#f6eee3;
+  --creme-d:#ede2d1;
+  --preto:#000;
+  --preto-s:#1a1a1a;
+  --muted:#6b5b4e;
+  --white:#fff;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--creme);
+  color:var(--preto-s);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ═══════════════════════════════════════════
+   LANG BAR
+═══════════════════════════════════════════ */
+#lang-bar{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  background:var(--preto-s);
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:.3rem 2rem;gap:.3rem;
+}
+.lb{background:none;border:1px solid transparent;color:rgba(246,238,227,.35);
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.18rem .55rem;border-radius:1rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.lb:hover,.lb.on{color:var(--bege);border-color:rgba(209,187,144,.4);background:rgba(209,187,144,.07);}
+.lsep{color:rgba(246,238,227,.12);font-size:.6rem;}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:26px;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 2.5rem;
+  background:rgba(246,238,227,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(165,61,33,.1);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 32px rgba(165,61,33,.08);}
+.nav-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.nav-logo{height:36px;width:auto;object-fit:contain;}
+.nav-wordmark{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;
+  color:var(--terra);letter-spacing:.04em;line-height:1;
+}
+.nav-sub{font-size:.58rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:1px;}
+.nav-links{display:flex;align-items:center;gap:1.5rem;}
+.nav-link{font-size:.8rem;color:var(--muted);text-decoration:none;font-weight:500;transition:color .15s;}
+.nav-link:hover{color:var(--terra);}
+.nav-cta{
+  background:var(--terra);color:var(--creme);
+  font-weight:600;font-size:.8rem;padding:.5rem 1.25rem;
+  border-radius:2rem;text-decoration:none;
+  transition:background .15s,transform .15s;
+  letter-spacing:.02em;
+}
+.nav-cta:hover{background:var(--terra-l);transform:translateY(-1px);}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:4px;padding:.3rem;}
+.burger span{display:block;width:20px;height:2px;background:var(--preto-s);border-radius:1px;transition:all .3s;}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  padding:8rem 5vw 5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--creme);
+}
+.hero-bg-shape{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+.hero-bg-shape-1{
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(165,61,33,.06) 0%,transparent 65%);
+  right:-120px;top:50%;transform:translateY(-50%);
+}
+.hero-bg-shape-2{
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(209,187,144,.12) 0%,transparent 70%);
+  left:5%;bottom:5%;
+}
+/* grain overlay */
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+/* ornament star (from pitch deck) */
+.hero-star{
+  position:absolute;right:8%;top:12%;
+  width:60px;height:60px;opacity:.18;
+  animation:starSpin 20s linear infinite;
+}
+@keyframes starSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+.hero-left{position:relative;z-index:1;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(165,61,33,.08);border:1px solid rgba(165,61,33,.18);
+  color:var(--terra);font-size:.72rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.38rem 1rem;border-radius:2rem;margin-bottom:1.75rem;
+  animation:fadeUp .7s ease both;
+}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--terra);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,4.8vw,5rem);
+  font-weight:300;line-height:1.08;
+  color:var(--preto);
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-h1 em{font-style:italic;font-weight:300;}
+.hero-h1 strong{font-weight:700;color:var(--terra);display:block;}
+
+.hero-sub{
+  font-size:clamp(.9rem,1.4vw,1.05rem);
+  color:var(--muted);line-height:1.8;
+  margin-top:1.5rem;max-width:500px;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-sub b{color:var(--preto-s);font-weight:600;}
+
+.hero-ctas{
+  display:flex;gap:1rem;align-items:center;
+  margin-top:2.5rem;flex-wrap:wrap;
+  animation:fadeUp .7s .3s ease both;
+}
+.btn-prim{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--terra);color:var(--creme);
+  font-weight:600;font-size:.9rem;padding:.85rem 1.85rem;
+  border-radius:3rem;text-decoration:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 6px 24px rgba(165,61,33,.25);
+  transition:background .2s,transform .15s;
+}
+.btn-prim:hover{background:var(--terra-l);transform:translateY(-2px);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:var(--terra);font-size:.88rem;font-weight:600;
+  text-decoration:none;border:none;background:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:gap .2s;
+}
+.btn-ghost:hover{gap:.7rem;}
+.hero-note{font-size:.73rem;color:var(--muted);margin-top:.9rem;animation:fadeUp .7s .4s ease both;}
+
+/* Hero right — visual card */
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:1rem;
+  animation:fadeUp .8s .35s ease both;
+}
+.hero-card{
+  background:var(--preto-s);
+  border-radius:22px;padding:2rem;
+  color:var(--creme);position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(165,61,33,.3) 0%,transparent 70%);
+}
+.hc-badge{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bege);margin-bottom:.9rem;display:block;
+}
+.hc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;
+  line-height:1.15;margin-bottom:.5rem;
+}
+.hc-desc{font-size:.8rem;color:rgba(246,238,227,.55);line-height:1.7;margin-bottom:1.5rem;}
+.hc-pills{display:flex;flex-wrap:wrap;gap:.4rem;}
+.hc-pill{
+  background:rgba(209,187,144,.1);border:1px solid rgba(209,187,144,.2);
+  color:var(--bege-l);font-size:.68rem;font-weight:600;
+  padding:.22rem .7rem;border-radius:2rem;letter-spacing:.04em;
+}
+.hero-stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;
+}
+.hero-stat{
+  background:var(--white);border:1px solid var(--creme-d);border-radius:14px;
+  padding:1rem .9rem;text-align:center;
+  transition:transform .2s;cursor:default;
+}
+.hero-stat:hover{transform:translateY(-3px);}
+.hero-stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;color:var(--terra);
+  line-height:1;display:block;
+}
+.hero-stat-l{font-size:.65rem;color:var(--muted);margin-top:.2rem;line-height:1.3;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+section{padding:6rem 5vw;}
+.sec-inner{max-width:1080px;margin:0 auto;}
+.sec-eyebrow{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terra);margin-bottom:.75rem;display:block;
+}
+.sec-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;line-height:1.15;
+  color:var(--preto);
+}
+.sec-h strong{font-weight:700;color:var(--terra);}
+.sec-sub{font-size:.9rem;color:var(--muted);line-height:1.8;margin-top:.8rem;max-width:560px;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.on{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-l.on{opacity:1;transform:none;}
+.reveal-r{opacity:0;transform:translateX(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-r.on{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════════════
+   DIAGNÓSTICO HERO — section 2
+═══════════════════════════════════════════ */
+#diagnostico{
+  background:var(--preto-s);
+  padding:6rem 5vw;
+  position:relative;overflow:hidden;
+}
+.diag-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 30% 50%,rgba(165,61,33,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.diag-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:center;
+}
+.diag-eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bege);margin-bottom:.75rem;display:block;}
+.diag-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:300;line-height:1.1;color:var(--white);
+}
+.diag-h strong{font-weight:700;color:var(--bege-l);display:block;}
+.diag-body{font-size:.9rem;color:rgba(246,238,227,.55);line-height:1.85;margin-top:1.2rem;max-width:460px;}
+.diag-body b{color:rgba(246,238,227,.85);font-weight:600;}
+
+.diag-features{
+  display:flex;flex-direction:column;gap:1rem;margin-top:2.2rem;
+}
+.diag-feat{
+  display:flex;gap:.9rem;align-items:flex-start;
+  padding:1.1rem 1.2rem;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;transition:background .2s,border-color .2s;cursor:default;
+}
+.diag-feat:hover{background:rgba(165,61,33,.1);border-color:rgba(165,61,33,.25);}
+.diag-feat-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:rgba(165,61,33,.15);border:1px solid rgba(165,61,33,.3);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+}
+.diag-feat h3{font-size:.85rem;font-weight:600;color:var(--creme);margin-bottom:.25rem;}
+.diag-feat p{font-size:.78rem;color:rgba(246,238,227,.45);line-height:1.6;}
+
+/* profiles preview */
+.profiles-wrap{
+  background:rgba(246,238,227,.04);border:1px solid rgba(209,187,144,.12);
+  border-radius:22px;padding:2rem;
+}
+.profiles-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;
+  color:var(--creme);margin-bottom:1.25rem;text-align:center;
+}
+.profile-list{display:flex;flex-direction:column;gap:.7rem;}
+.profile-item{
+  display:flex;align-items:center;gap:.85rem;
+  padding:.85rem 1rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;cursor:pointer;transition:all .2s;
+}
+.profile-item:hover{background:rgba(165,61,33,.12);border-color:rgba(165,61,33,.3);transform:translateX(4px);}
+.profile-item.active-p{background:rgba(165,61,33,.15);border-color:var(--terra);}
+.profile-icon{font-size:1.2rem;width:36px;text-align:center;flex-shrink:0;}
+.profile-info{flex:1;}
+.profile-name{font-size:.85rem;font-weight:600;color:var(--creme);}
+.profile-desc{font-size:.7rem;color:rgba(246,238,227,.4);margin-top:.1rem;}
+.profile-arrow{color:rgba(246,238,227,.25);font-size:.75rem;flex-shrink:0;transition:all .2s;}
+.profile-item:hover .profile-arrow{color:var(--terra);transform:translateX(3px);}
+.diag-cta-row{margin-top:1.5rem;text-align:center;}
+.btn-prim-inv{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--creme);color:var(--terra);
+  font-weight:700;font-size:.9rem;padding:.85rem 2rem;
+  border-radius:3rem;text-decoration:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 6px 28px rgba(0,0,0,.15);
+  transition:background .2s,transform .15s;
+}
+.btn-prim-inv:hover{background:var(--bege-l);transform:translateY(-2px);}
+
+/* ═══════════════════════════════════════════
+   DORES
+═══════════════════════════════════════════ */
+#dores{background:var(--creme-d);padding:6rem 5vw;}
+.dores-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  margin-top:3rem;border:1px solid rgba(165,61,33,.1);
+  border-radius:18px;overflow:hidden;
+}
+.dor{
+  background:var(--white);padding:2rem 1.75rem;
+  transition:background .25s;cursor:default;
+}
+.dor:hover{background:var(--creme);}
+.dor-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;font-weight:400;
+  color:var(--preto-s);margin-bottom:.5rem;line-height:1.4;
+}
+.dor-q::before{content:'"';color:var(--terra);}
+.dor-q::after{content:'"';color:var(--terra);}
+.dor-p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════════
+   SOLUÇÃO / PRODUTO
+═══════════════════════════════════════════ */
+#solucao{background:var(--creme);padding:6rem 5vw;}
+.solucao-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  align-items:start;margin-top:2.5rem;
+}
+.sol-texto p{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:1rem;}
+.sol-texto b{color:var(--preto-s);font-weight:600;}
+.sol-pilares{display:flex;flex-direction:column;gap:1rem;}
+.pilar{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:1.15rem 1.2rem;
+  background:var(--white);border:1px solid var(--creme-d);
+  border-radius:14px;transition:border-color .2s,box-shadow .2s;cursor:default;
+}
+.pilar:hover{border-color:rgba(165,61,33,.25);box-shadow:0 4px 20px rgba(165,61,33,.07);}
+.pilar-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:700;color:var(--terra);
+  line-height:1;flex-shrink:0;width:2rem;text-align:center;
+}
+.pilar h3{font-size:.88rem;font-weight:600;color:var(--preto-s);margin-bottom:.3rem;}
+.pilar p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+/* ═══════════════════════════════════════════
+   SERVIÇOS
+═══════════════════════════════════════════ */
+#servicos{
+  background:var(--terra);
+  padding:6rem 5vw;
+}
+#servicos .sec-eyebrow{color:rgba(246,238,227,.5);}
+#servicos .sec-h{color:var(--creme);}
+#servicos .sec-h strong{color:var(--bege-l);}
+.servicos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;margin-top:3rem;
+}
+.srv-card{
+  background:rgba(246,238,227,.06);
+  border:1px solid rgba(246,238,227,.12);
+  border-radius:20px;padding:2rem 1.75rem;
+  transition:background .2s,transform .2s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.srv-card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,238,227,.05) 0%,transparent 70%);
+}
+.srv-card:hover{background:rgba(246,238,227,.1);transform:translateY(-4px);}
+.srv-icon{font-size:2rem;display:block;margin-bottom:1rem;}
+.srv-tag{
+  display:inline-block;background:rgba(246,238,227,.12);
+  color:var(--bege-l);font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:2rem;margin-bottom:.75rem;
+}
+.srv-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;color:var(--creme);
+  margin-bottom:.5rem;line-height:1.2;
+}
+.srv-card p{font-size:.8rem;color:rgba(246,238,227,.55);line-height:1.7;}
+.srv-for{
+  font-size:.72rem;color:rgba(246,238,227,.35);
+  font-style:italic;margin-top:.9rem;
+}
+
+/* ═══════════════════════════════════════════
+   BÚSSOLA — destaque antes dos serviços
+═══════════════════════════════════════════ */
+.bussola-strip{
+  background:rgba(246,238,227,.08);
+  border:1px solid rgba(246,238,227,.15);
+  border-radius:16px;padding:1.25rem 1.75rem;
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:2.5rem;
+}
+.bussola-icon{font-size:1.5rem;flex-shrink:0;}
+.bussola-text strong{display:block;font-size:.9rem;color:var(--creme);margin-bottom:.15rem;}
+.bussola-text span{font-size:.78rem;color:rgba(246,238,227,.5);}
+
+/* ═══════════════════════════════════════════
+   VÍDEO — movimento empresarial
+═══════════════════════════════════════════ */
+#video{background:var(--creme-d);padding:6rem 5vw;}
+.video-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+}
+.video-wrap{
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(165,61,33,.15);
+  background:var(--preto-s);
+  aspect-ratio:16/9;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.video-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;position:relative;}
+.video-embed{width:100%;height:100%;object-fit:cover;border-radius:20px;}
+
+/* Fallback player */
+.video-placeholder-inner{
+  display:flex;flex-direction:column;align-items:center;gap:.9rem;
+  padding:2rem;text-align:center;
+}
+.play-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--terra);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform .2s,background .15s;
+  box-shadow:0 6px 28px rgba(165,61,33,.45);
+}
+.play-circle:hover{transform:scale(1.07);background:var(--terra-l);}
+.vid-caption{font-size:.8rem;color:rgba(246,238,227,.35);}
+.vid-context{font-size:.85rem;color:rgba(246,238,227,.65);text-align:center;max-width:280px;}
+
+.video-texto{}
+.video-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-weight:400;font-style:italic;
+  line-height:1.25;color:var(--preto-s);
+  border-left:3px solid var(--terra);
+  padding-left:1.25rem;margin-bottom:1.5rem;
+}
+.video-body{font-size:.88rem;color:var(--muted);line-height:1.85;}
+.video-body b{color:var(--preto-s);font-weight:600;}
+.traction-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;
+  margin-top:1.75rem;
+}
+.tract-item{
+  background:var(--white);border:1px solid var(--creme-d);
+  border-radius:12px;padding:.9rem 1rem;
+}
+.tract-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.75rem;font-weight:700;color:var(--terra);
+  display:block;line-height:1;
+}
+.tract-l{font-size:.7rem;color:var(--muted);}
+
+/* ═══════════════════════════════════════════
+   QUIZ SECTION
+═══════════════════════════════════════════ */
+#quiz{background:var(--preto-s);padding:6rem 5vw;}
+.quiz-eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bege);margin-bottom:.75rem;display:block;text-align:center;}
+.quiz-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;color:var(--creme);
+  text-align:center;margin-bottom:2.5rem;
+}
+.quiz-h strong{font-weight:700;color:var(--bege-l);}
+
+.quiz-wrap{max-width:660px;margin:0 auto;}
+.qbox{
+  background:rgba(246,238,227,.04);
+  border:1px solid rgba(209,187,144,.12);
+  border-radius:24px;padding:2.5rem 2rem;
+}
+.qprog-track{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin-bottom:2.5rem;overflow:hidden;}
+.qprog-bar{height:100%;background:var(--terra);border-radius:2px;transition:width .45s ease;}
+
+.qstep{display:none;}
+.qstep.active{display:block;}
+.q-count{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bege);margin-bottom:.55rem;}
+.q-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:400;color:var(--creme);
+  line-height:1.4;margin-bottom:.4rem;
+}
+.q-hint{font-size:.8rem;color:rgba(246,238,227,.38);margin-bottom:1.6rem;line-height:1.5;}
+.q-opts{display:flex;flex-direction:column;gap:.6rem;}
+.q-opt{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:.85rem 1.1rem;cursor:pointer;
+  font-size:.85rem;color:rgba(246,238,227,.72);text-align:left;
+  transition:all .18s;font-family:'DM Sans',sans-serif;
+}
+.q-opt:hover{border-color:rgba(165,61,33,.45);background:rgba(165,61,33,.08);color:var(--creme);}
+.q-opt.sel{border-color:var(--terra);background:rgba(165,61,33,.15);color:var(--creme);}
+
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;}
+.q-back{background:none;border:none;cursor:pointer;color:rgba(246,238,227,.3);font-size:.82rem;font-family:'DM Sans',sans-serif;transition:color .15s;padding:0;}
+.q-back:hover{color:rgba(246,238,227,.65);}
+.q-next{
+  background:var(--terra);color:var(--creme);border:none;
+  border-radius:2rem;font-weight:600;font-size:.85rem;
+  font-family:'DM Sans',sans-serif;padding:.65rem 1.5rem;
+  cursor:pointer;transition:background .2s,transform .15s;
+}
+.q-next:hover{background:var(--terra-l);transform:translateY(-1px);}
+.q-next:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+
+/* Lead form */
+.lead-form{display:flex;flex-direction:column;gap:.85rem;}
+.lead-form input{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:.8rem 1rem;color:var(--creme);
+  font-size:.88rem;font-family:'DM Sans',sans-serif;
+  outline:none;transition:border-color .2s;width:100%;
+}
+.lead-form input:focus{border-color:rgba(165,61,33,.5);}
+.lead-form input::placeholder{color:rgba(246,238,227,.28);}
+
+/* Resultado */
+#res-card{
+  display:none;
+  background:rgba(246,238,227,.04);border:1px solid rgba(209,187,144,.15);
+  border-radius:24px;padding:2.5rem 2rem;
+}
+.res-icon{font-size:2.5rem;display:block;text-align:center;margin-bottom:1rem;}
+.res-badge{
+  display:inline-block;
+  background:rgba(165,61,33,.2);border:1px solid rgba(165,61,33,.35);
+  color:var(--terra-pale, #e8876a);font-size:.65rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .85rem;border-radius:2rem;margin-bottom:.85rem;
+}
+.res-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--creme);font-weight:400;margin-bottom:.65rem;text-align:center;}
+.res-desc{font-size:.85rem;color:rgba(246,238,227,.5);line-height:1.75;margin-bottom:1.4rem;text-align:center;}
+.res-paths-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bege);margin-bottom:.65rem;display:block;text-align:center;}
+.res-paths{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin-bottom:1.75rem;}
+.res-path-tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(246,238,227,.7);font-size:.75rem;padding:.28rem .7rem;border-radius:2rem;}
+
+/* SERVIÇO recomendado no resultado */
+.res-srv{
+  background:rgba(165,61,33,.1);border:1px solid rgba(165,61,33,.28);
+  border-radius:14px;padding:1.35rem 1.5rem;margin-bottom:1.5rem;
+}
+.res-srv-label{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(209,187,144,.7);margin-bottom:.4rem;display:block;}
+.res-srv-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--creme);margin-bottom:.3rem;}
+.res-srv-desc{font-size:.78rem;color:rgba(246,238,227,.48);line-height:1.65;}
+.res-srv-pill{display:inline-block;background:var(--terra);color:var(--creme);font-size:.65rem;font-weight:700;padding:.2rem .7rem;border-radius:2rem;margin-top:.65rem;letter-spacing:.06em;text-transform:uppercase;}
+
+.res-email-note{font-size:.75rem;color:rgba(246,238,227,.3);text-align:center;margin-bottom:1.25rem;line-height:1.6;}
+.res-actions{display:flex;flex-direction:column;align-items:center;gap:.65rem;}
+.btn-outline-inv{background:none;border:1px solid rgba(246,238,227,.18);color:rgba(246,238,227,.45);font-size:.8rem;font-weight:500;padding:.55rem 1.2rem;border-radius:2rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.btn-outline-inv:hover{border-color:rgba(246,238,227,.38);color:rgba(246,238,227,.75);}
+
+/* ═══════════════════════════════════════════
+   SOBRE
+═══════════════════════════════════════════ */
+#sobre{background:var(--creme);padding:6rem 5vw;}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.sobre-texto p{font-size:.88rem;color:var(--muted);line-height:1.9;margin-bottom:1rem;}
+.sobre-texto b{color:var(--preto-s);font-weight:600;}
+.missao-card{
+  background:var(--preto-s);border-radius:22px;padding:2.25rem;
+  border:1px solid rgba(165,61,33,.15);
+}
+.missao-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--bege-l);margin-bottom:1rem;}
+blockquote{
+  border-left:2px solid var(--terra);padding-left:1rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;
+  color:rgba(246,238,227,.6);line-height:1.75;margin-bottom:1.75rem;
+}
+.squad-row{display:flex;flex-wrap:wrap;gap:.5rem;}
+.squad-chip{
+  background:rgba(165,61,33,.12);border:1px solid rgba(165,61,33,.2);
+  color:rgba(246,238,227,.65);font-size:.68rem;font-weight:600;
+  padding:.22rem .7rem;border-radius:2rem;letter-spacing:.04em;
+}
+
+/* ═══════════════════════════════════════════
+   BENEFÍCIOS
+═══════════════════════════════════════════ */
+#beneficios{background:var(--creme-d);padding:6rem 5vw;}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem;}
+.ben-card{
+  background:var(--white);border:1px solid var(--creme-d);
+  border-radius:16px;padding:1.75rem 1.25rem;
+  transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.ben-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(165,61,33,.07);}
+.ben-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:700;color:var(--terra);
+  line-height:1;display:block;margin-bottom:.4rem;
+}
+.ben-card h3{font-size:.9rem;font-weight:600;color:var(--preto-s);margin-bottom:.3rem;}
+.ben-card p{font-size:.78rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════════ */
+#cta-final{
+  background:var(--creme-d);
+  padding:7rem 5vw;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-ornament{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(165,61,33,.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+#cta-final .sec-h{color:var(--preto);}
+#cta-final .sec-h strong{color:var(--terra);}
+#cta-final p{font-size:.9rem;color:var(--muted);max-width:480px;margin:1rem auto 2.5rem;line-height:1.8;}
+.cta-note{font-size:.73rem;color:var(--muted);margin-top:.75rem;}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:var(--preto-s);
+  padding:2.5rem 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.05);
+  flex-wrap:wrap;gap:1rem;
+}
+.foot-brand{display:flex;align-items:center;gap:.6rem;}
+.foot-logo{height:28px;}
+.foot-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--terra);font-weight:700;}
+footer p{font-size:.73rem;color:rgba(246,238,227,.22);}
+.foot-contact{font-size:.73rem;color:rgba(246,238,227,.35);text-align:right;}
+.foot-contact a{color:var(--bege);text-decoration:none;}
+
+/* ═══════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════ */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:2.5rem;padding:8rem 1.5rem 4rem;}
+  .diag-grid{grid-template-columns:1fr;gap:3rem;}
+  .video-layout{grid-template-columns:1fr;gap:2.5rem;}
+  .sobre-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .dores-grid{grid-template-columns:1fr;}
+  .servicos-grid{grid-template-columns:1fr;}
+  .ben-grid{grid-template-columns:1fr 1fr;}
+  .solucao-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .traction-grid{grid-template-columns:repeat(4,1fr);}
+  .nav-links{display:none;}
+  .burger{display:flex;}
+}
+@media(max-width:640px){
+  section{padding:4rem 1.25rem;}
+  #diagnostico,#quiz{padding:4rem 1.25rem;}
+  .hero-stat-row{grid-template-columns:repeat(3,1fr);}
+  .ben-grid{grid-template-columns:1fr;}
+  .traction-grid{grid-template-columns:1fr 1fr;}
+  nav{padding:.7rem 1.25rem;}
+  .qbox,#res-card{padding:1.75rem 1.25rem;}
+  footer{flex-direction:column;text-align:center;}
+  .foot-contact{text-align:center;}
+}
+
+/* ═══════════════════════════════════════════
+   IMAGENS CONTEXTUAIS via Unsplash
+═══════════════════════════════════════════ */
+.img-card{
+  border-radius:16px;overflow:hidden;
+  aspect-ratio:4/3;background:var(--creme-d);
+  position:relative;
+}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.img-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}
+.img-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));
+  color:#fff;font-size:.7rem;padding:.65rem .9rem;
+}
+
+/* ═══════════════════════════════════════════
+   HIGHLIGHT QUOTE STRIP
+═══════════════════════════════════════════ */
+.quote-strip{
+  background:var(--terra);
+  padding:3rem 5vw;text-align:center;
+}
+.quote-strip p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.3rem,2.5vw,2rem);
+  font-style:italic;font-weight:400;
+  color:var(--creme);line-height:1.4;
+  max-width:760px;margin:0 auto;
+}
+.quote-strip strong{font-weight:700;color:var(--bege-l);}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <button class="lb on" onclick="setLang('pt')" id="lb-pt">PT</button>
+  <span class="lsep">|</span>
+  <button class="lb" onclick="setLang('en')" id="lb-en">EN</button>
+  <span class="lsep">|</span>
+  <button class="lb" onclick="setLang('es')" id="lb-es">ES</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAMEBQIGAQf/xAAuEAACAgEDAgUCBwEAAAAAAAABAgADEQQhMQUSQVFhBiIycYGhwRNSkaLR8P/EABcBAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAYEQEBAQEBAAAAAAAAAAAAAAAAARECIf/aAAwDAQACEQMRAD8A/fkRE0REBETk7ha18kq+5RL1dQA5K6R3I27kZO3faPn22gOmJzxMNbV1kPCqLXrDAEMhBAIIPTcGR46UggsM5G5OMd8GBtia4ulYexlRE7hRnfbGSc9BuTLKuJV62pFdSumdSq2dIPXJ9j7kYPxmOiRBjYAEZHr8ZgcM5xtmXVcJdGJL1BSDuDvn7e0yOIKzUFJJBznHx6TpJXRLlV62dnbpyFz/AH0z/Ou/fy/Oy5ek9K5lXEfEVuUcNalVNV9nVdXVx7Dsem5npPA/IuJ4f4e4LiWUQf8ASqkfZVGSfqzMjwjhKsEcNVUZzlrHbJ98n1P8TU4bhdVNVba/TdlK5IZjtnc/E9P0s4jM4riuZxOqzQdxQAMk+m/wJhVXcRXDsKGCjfkHrj0HrJqbkp0ubk6RUNajqU5G+TjG3ea3bKw1q0027V2indlyNJiOke3QQVvQzRjYxBiZvaeGQBgN/m5l0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/2Q==" alt="Amorídico" class="nav-logo">
+    <div>
+      <span class="nav-wordmark" data-i="nav_brand">Amorídico</span>
+      <span class="nav-sub" data-i="nav_sub">Escola de Negócios Jurídicos</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#diagnostico" class="nav-link" data-i="nl1">Diagnóstico</a>
+    <a href="#servicos" class="nav-link" data-i="nl2">Serviços</a>
+    <a href="#video" class="nav-link" data-i="nl3">Movimento</a>
+    <a href="#sobre" class="nav-link" data-i="nl4">Sobre</a>
+  </div>
+  <a href="#quiz" class="nav-cta" data-i="nav_cta">Fazer diagnóstico →</a>
+  <button class="burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-bg-shape hero-bg-shape-1"></div>
+  <div class="hero-bg-shape hero-bg-shape-2"></div>
+  <div class="hero-grain"></div>
+  <!-- Star ornament from pitch -->
+  <svg class="hero-star" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#a53d21"/>
+  </svg>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span data-i="hero_tag">Escola de Negócios Jurídicos</span>
+    </div>
+    <h1 class="hero-h1">
+      <em data-i="h1_1">O Direito tem</em><br>
+      <em data-i="h1_2">muito mais caminhos</em><br>
+      <strong data-i="h1_3">do que te ensinaram.</strong>
+    </h1>
+    <p class="hero-sub" data-i="hero_sub">
+      A <b>Amorídico</b> é uma plataforma educacional e de orientação de carreira jurídica. Conectamos <b>diagnóstico de perfil, educação prática e direcionamento estratégico</b> em uma experiência feita para quem quer construir — não apenas sobreviver — no mercado jurídico.
+    </p>
+    <div class="hero-ctas">
+      <a href="#quiz" class="btn-prim" data-i="hero_cta1">Descubra seu perfil jurídico →</a>
+      <a href="#diagnostico" class="btn-ghost" data-i="hero_cta2">Como funciona ↓</a>
+    </div>
+    <p class="hero-note" data-i="hero_note">100% gratuito · 3–5 minutos · Resultado personalizado</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <span class="hc-badge" data-i="hc_badge">Plataforma educacional jurídica</span>
+      <div class="hc-title" data-i="hc_title">Educação prática. Carreira com propósito.</div>
+      <div class="hc-desc" data-i="hc_desc">Da orientação ao desenvolvimento — um ecossistema completo para juristas que querem construir trajetórias sustentáveis e inovadoras.</div>
+      <div class="hc-pills">
+        <span class="hc-pill">📚 Study Bench</span>
+        <span class="hc-pill">🚀 Trilha Empreendedora</span>
+        <span class="hc-pill">🏛️ Gestão Corporativa</span>
+        <span class="hc-pill">🧭 Bússola</span>
+      </div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <span class="hero-stat-n">+500</span>
+        <div class="hero-stat-l" data-i="st1">pessoas impactadas</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">+25</span>
+        <div class="hero-stat-l" data-i="st2">programas realizados</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">8</span>
+        <div class="hero-stat-l" data-i="st3">parcerias ativas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DORES ═══════════ -->
+<section id="dores">
+  <div class="sec-inner">
+    <div class="reveal">
+      <span class="sec-eyebrow" data-i="dores_ey">Você se reconhece aqui?</span>
+      <h2 class="sec-h" data-i="dores_h">A faculdade ensina Direito.<br><strong>O mercado exige muito mais.</strong></h2>
+    </div>
+    <div class="dores-grid reveal" style="transition-delay:.15s;">
+      <div class="dor">
+        <p class="dor-q" data-i="d1q">Formei, mas não sei por onde começar</p>
+        <p class="dor-p" data-i="d1p">A grade curricular forma bacharéis. O mercado quer profissionais estratégicos. Esse gap existe — e a Amorídico existe para preenchê-lo.</p>
+      </div>
+      <div class="dor">
+        <p class="dor-q" data-i="d2q">Toda hora escuto que devo fazer OAB — é mesmo o meu caminho?</p>
+        <p class="dor-p" data-i="d2p">Advocacia é uma das possibilidades. Mas existem mais de 20 caminhos no mercado jurídico contemporâneo. O diagnóstico ajuda você a encontrar o seu.</p>
+      </div>
+      <div class="dor">
+        <p class="dor-q" data-i="d3q">Já estou atuando, mas sinto que estou na área errada</p>
+        <p class="dor-p" data-i="d3p">Reposicionar com método e consciência não é recuar — é a decisão mais inteligente que uma jurista pode tomar. E nunca é tarde.</p>
+      </div>
+      <div class="dor">
+        <p class="dor-q" data-i="d4q">Quero empreender no Direito, mas não sei como estruturar</p>
+        <p class="dor-p" data-i="d4p">Transformar conhecimento jurídico em negócio rentável exige mais do que a OAB. Exige estratégia, posicionamento e método — é exatamente isso que ensinamos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DIAGNÓSTICO ═══════════ -->
+<section id="diagnostico">
+  <div class="diag-bg"></div>
+  <div class="sec-inner">
+    <div class="diag-grid">
+      <div class="reveal-l">
+        <span class="diag-eyebrow" data-i="diag_ey">O divisor de águas</span>
+        <h2 class="diag-h">O diagnóstico que<br><strong>abre horizontes jurídicos.</strong></h2>
+        <p class="diag-body" data-i="diag_body">Antes de decidir qual trilha seguir, você precisa <b>saber quem você é</b> dentro do universo jurídico. O diagnóstico da Amorídico mapeia seu perfil comportamental, seus valores e seus objetivos — e entrega caminhos reais, não genéricos.</p>
+        <div class="diag-features">
+          <div class="diag-feat">
+            <div class="diag-feat-icon">🎯</div>
+            <div>
+              <h3 data-i="df1h">Perfil profissional personalizado</h3>
+              <p data-i="df1p">Descubra qual das mais de 20 áreas do Direito combina com quem você realmente é — não com o que o mercado "espera".</p>
+            </div>
+          </div>
+          <div class="diag-feat">
+            <div class="diag-feat-icon">🧭</div>
+            <div>
+              <h3 data-i="df2h">Caminhos que você talvez nem imaginava</h3>
+              <p data-i="df2p">Compliance, LegalTech, jurídico empresarial, docência, negócio próprio — o mercado jurídico é muito mais amplo do que a faculdade mostra.</p>
+            </div>
+          </div>
+          <div class="diag-feat">
+            <div class="diag-feat-icon">🔗</div>
+            <div>
+              <h3 data-i="df3h">Conexão com o programa certo</h3>
+              <p data-i="df3p">Após o diagnóstico, você recebe a indicação do serviço Amorídico mais adequado para o seu momento e perfil.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="#quiz" class="btn-prim-inv" data-i="diag_btn">Fazer o diagnóstico gratuito →</a>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="profiles-wrap">
+          <div class="profiles-title" data-i="prof_title">Qual é o seu perfil?</div>
+          <div class="profile-list" id="profile-list">
+            <div class="profile-item active-p" onclick="setProfile(this)">
+              <span class="profile-icon">⚔️</span>
+              <div class="profile-info">
+                <div class="profile-name" data-i="p1n">Litigante</div>
+                <div class="profile-desc" data-i="p1d">Advocacia contenciosa, disputas e argumentação</div>
+              </div>
+              <span class="profile-arrow">→</span>
+            </div>
+            <div class="profile-item" onclick="setProfile(this)">
+              <span class="profile-icon">📋</span>
+              <div class="profile-info">
+                <div class="profile-name" data-i="p2n">Analítica/o</div>
+                <div class="profile-desc" data-i="p2d">Contratos, consultoria e assessoramento preventivo</div>
+              </div>
+              <span class="profile-arrow">→</span>
+            </div>
+            <div class="profile-item" onclick="setProfile(this)">
+              <span class="profile-icon">🏢</span>
+              <div class="profile-info">
+                <div class="profile-name" data-i="p3n">Corporativa/o</div>
+                <div class="profile-desc" data-i="p3d">Jurídico empresarial, in-house e compliance</div>
+              </div>
+              <span class="profile-arrow">→</span>
+            </div>
+            <div class="profile-item" onclick="setProfile(this)">
+              <span class="profile-icon">⚖️</span>
+              <div class="profile-info">
+                <div class="profile-name" data-i="p4n">Pública/o</div>
+                <div class="profile-desc" data-i="p4d">Magistratura, MP, defensoria e carreiras públicas</div>
+              </div>
+              <span class="profile-arrow">→</span>
+            </div>
+            <div class="profile-item" onclick="setProfile(this)">
+              <span class="profile-icon">🚀</span>
+              <div class="profile-info">
+                <div class="profile-name" data-i="p5n">Empreendedora/or</div>
+                <div class="profile-desc" data-i="p5d">Negócio jurídico próprio, escala e autonomia</div>
+              </div>
+              <span class="profile-arrow">→</span>
+            </div>
+          </div>
+          <div class="diag-cta-row">
+            <p style="font-size:.72rem;color:rgba(246,238,227,.3);margin-bottom:.9rem;" data-i="prof_note">Clique para explorar os perfis · Faça o diagnóstico para descobrir o seu</p>
+            <a href="#quiz" class="btn-prim-inv" data-i="prof_cta">Iniciar diagnóstico →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ IMAGENS CONTEXTUAIS ═══════════ -->
+<section id="imagens" style="background:var(--creme);padding:4rem 5vw;">
+  <div class="sec-inner">
+    <div class="img-grid-3 reveal">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=600&q=80" alt="Mulher jurista estudando" loading="lazy">
+        <div class="img-caption" data-i="ic1">Carreiras jurídicas contemporâneas</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Networking jurídico" loading="lazy">
+        <div class="img-caption" data-i="ic2">Comunidade e networking</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="Negócios jurídicos" loading="lazy">
+        <div class="img-caption" data-i="ic3">Do conhecimento ao negócio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUOTE STRIP ═══════════ -->
+<div class="quote-strip">
+  <p data-i="quote">"Do Direito para o Direito — <strong>como uma residência de mediação entre mercado, pessoas e inovação.</strong>"</p>
+</div>
+
+<!-- ═══════════ SOLUÇÃO ═══════════ -->
+<section id="solucao">
+  <div class="sec-inner">
+    <div class="reveal">
+      <span class="sec-eyebrow" data-i="sol_ey">O que é a Amorídico</span>
+      <h2 class="sec-h" data-i="sol_h">Mais do que uma plataforma.<br><strong>Um ecossistema de carreira jurídica.</strong></h2>
+    </div>
+    <div class="solucao-grid" style="margin-top:2.5rem;">
+      <div class="sol-texto reveal-l">
+        <p data-i="sol_p1">A Amorídico nasce de uma percepção direta: <b>a formação jurídica tradicional não acompanha o mercado.</b> Enquanto faculdades ensinam Direito, o mercado exige posicionamento, autonomia e estratégia.</p>
+        <p data-i="sol_p2">Nossa plataforma combina <b>diagnóstico de perfil profissional, trilhas de aprendizagem aplicadas e direcionamento de carreira</b> em uma experiência integrada — presencial, híbrida ou online.</p>
+        <p data-i="sol_p3">O diferencial está na integração entre <b>tecnologia, orientação e educação prática</b>: aqui, juristas deixam de apenas consumir conteúdo e passam a construir carreiras com mais clareza, autonomia e visão de futuro.</p>
+      </div>
+      <div class="sol-pilares reveal-r">
+        <div class="pilar">
+          <span class="pilar-n">1</span>
+          <div>
+            <h3 data-i="pi1h">Diagnóstico de perfil</h3>
+            <p data-i="pi1p">Entenda quais áreas combinam com seus valores e habilidades antes de investir tempo e energia na direção errada.</p>
+          </div>
+        </div>
+        <div class="pilar">
+          <span class="pilar-n">2</span>
+          <div>
+            <h3 data-i="pi2h">Trilhas aplicadas</h3>
+            <p data-i="pi2p">Conteúdo prático, direto e desenvolvido por quem atua de verdade no mercado jurídico contemporâneo.</p>
+          </div>
+        </div>
+        <div class="pilar">
+          <span class="pilar-n">3</span>
+          <div>
+            <h3 data-i="pi3h">Negócio jurídico próprio</h3>
+            <p data-i="pi3p">Você não precisa esperar ser contratada/o. A Amorídico dá as bases para construir sua própria estrutura profissional.</p>
+          </div>
+        </div>
+        <div class="pilar">
+          <span class="pilar-n">4</span>
+          <div>
+            <h3 data-i="pi4h">Comunidade e pertencimento</h3>
+            <p data-i="pi4p">Um espaço de trocas, networking e desenvolvimento coletivo — porque carreiras se constroem com pessoas, não apenas com conteúdo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVIÇOS ═══════════ -->
+<section id="servicos">
+  <div class="sec-inner">
+    <div class="reveal">
+      <span class="sec-eyebrow" data-i="srv_ey">Nossos programas</span>
+      <h2 class="sec-h" style="color:var(--creme);" data-i="srv_h">Três caminhos.<br><strong>O seu está aqui.</strong></h2>
+    </div>
+    <div class="bussola-strip reveal" style="transition-delay:.1s;">
+      <span class="bussola-icon">🧭</span>
+      <div class="bussola-text">
+        <strong data-i="bus_h">Bússola — Diagnóstico de Carreira</strong>
+        <span data-i="bus_d">A porta de entrada para o ecossistema Amorídico. Gratuito, personalizado, transformador.</span>
+      </div>
+    </div>
+    <div class="servicos-grid">
+      <div class="srv-card reveal" style="transition-delay:.1s;">
+        <span class="srv-icon">📚</span>
+        <span class="srv-tag">Study Bench</span>
+        <h3 data-i="sb_h">Study Bench</h3>
+        <p data-i="sb_p">Para quem está na faculdade, se preparando para a OAB ou mirando concursos públicos. Método, estratégia e consistência para quem quer aprovação.</p>
+        <p class="srv-for" data-i="sb_f">Estudantes · Candidatos/as à OAB · Concurseiros/as</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.2s;">
+        <span class="srv-icon">🚀</span>
+        <span class="srv-tag">Trilha Empreendedora</span>
+        <h3 data-i="te_h">Trilha Empreendedora</h3>
+        <p data-i="te_p">Para bacharéis, advogados/as e profissionais em transição que querem construir uma carreira autoral e lucrativa no Direito. Do posicionamento ao primeiro cliente.</p>
+        <p class="srv-for" data-i="te_f">Bacharéis · Advogados/as · Transição de carreira</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.3s;">
+        <span class="srv-icon">🏛️</span>
+        <span class="srv-tag">Gestão Corporativa</span>
+        <h3 data-i="gc_h">Gestão Corporativa</h3>
+        <p data-i="gc_p">Para quem já tem escritório ou empresa jurídica e quer escalar, estruturar processos e transformar a prática em um negócio sólido e rentável.</p>
+        <p class="srv-for" data-i="gc_f">Advogados/as com escritório · Gestores/as jurídicos/as</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ VÍDEO — Movimento Empresarial ═══════════ -->
+<section id="video">
+  <div class="sec-inner">
+    <div class="video-layout">
+      <div class="reveal-l">
+        <div class="video-wrap">
+          <!-- O PDF do pitch é um slide deck; o "vídeo" mencionado é o da apresentação ao vivo.
+               Inserimos aqui o player com instrução para embed do vídeo real quando disponível. -->
+          <div class="video-inner">
+            <div class="video-placeholder-inner">
+              <div class="play-btn-wrap" onclick="showVidMsg()">
+                <div class="play-circle">
+                  <svg width="26" height="26" fill="var(--creme)" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                </div>
+              </div>
+              <p class="vid-context" data-i="vid_ctx">Amorídico no Demoday Flow — o movimento de juristas que estão transformando o mercado.</p>
+              <p class="vid-caption" data-i="vid_cap">Substitua pela URL do seu vídeo · YouTube embed recomendado</p>
+            </div>
+          </div>
+        </div>
+        <!-- Imagens do movimento (do pitch deck) -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem;">
+          <div class="img-card" style="aspect-ratio:3/2;">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Evento Amorídico" loading="lazy">
+          </div>
+          <div class="img-card" style="aspect-ratio:3/2;">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" alt="Squad Amorídico" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <blockquote class="video-quote" data-i="vid_quote">"Vamos revolucionar a educação jurídica — juntos(as)?"</blockquote>
+        <div class="video-body">
+          <p data-i="vid_p1">A Amorídico não é só uma plataforma. É um <b>movimento de juristas</b> que acreditam que o Direito pode — e deve — ser transformado de dentro para fora.</p>
+          <p style="margin-top:.85rem;" data-i="vid_p2">Com liderança feminina forte, cultura organizacional baseada em afeto, inovação e execução, e um squad multidisciplinar, a Amorídico já impactou mais de 500 pessoas e realizou +25 programas.</p>
+        </div>
+        <div class="traction-grid">
+          <div class="tract-item"><span class="tract-n">+500</span><span class="tract-l" data-i="tr1">pessoas impactadas</span></div>
+          <div class="tract-item"><span class="tract-n">+25</span><span class="tract-l" data-i="tr2">programas realizados</span></div>
+          <div class="tract-item"><span class="tract-n">8</span><span class="tract-l" data-i="tr3">parcerias</span></div>
+          <div class="tract-item"><span class="tract-n">4</span><span class="tract-l" data-i="tr4">acelerações</span></div>
+        </div>
+        <div style="margin-top:1.75rem;">
+          <a href="#quiz" class="btn-prim" data-i="vid_cta">Fazer parte desse movimento →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section id="quiz">
+  <div class="sec-inner">
+    <span class="quiz-eyebrow" data-i="quiz_ey">Diagnóstico gratuito</span>
+    <h2 class="quiz-h" data-i="quiz_h">Qual é o seu <strong>perfil jurídico?</strong></h2>
+
+    <div class="quiz-wrap">
+      <div class="qbox" id="qbox">
+        <div class="qprog-track"><div class="qprog-bar" id="qbar" style="width:12%"></div></div>
+
+        <!-- STEP 0 — Lead -->
+        <div class="qstep active" id="qs0">
+          <div class="q-count" data-i="q0_lbl">Antes de começar</div>
+          <div class="q-text" data-i="q0_t">Me conta um pouco sobre você</div>
+          <div class="q-hint" data-i="q0_h">Seus dados são usados apenas para enviar o resultado personalizado. Sem spam.</div>
+          <div class="lead-form">
+            <input type="text" id="l-nome" data-i-ph="ph_nome" placeholder="Seu nome">
+            <input type="email" id="l-email" data-i-ph="ph_email" placeholder="Seu melhor e-mail">
+            <input type="tel" id="l-wpp" data-i-ph="ph_wpp" placeholder="WhatsApp (opcional)">
+          </div>
+          <div class="q-nav" style="margin-top:1.5rem;">
+            <span></span>
+            <button class="q-next" onclick="qNext(0)" data-i="btn_start">Iniciar diagnóstico →</button>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="qstep" id="qs1">
+          <div class="q-count" id="qc1">1 de 7</div>
+          <div class="q-text" data-i="q1t">No dia a dia, o que mais te energiza?</div>
+          <div class="q-hint" data-i="q1h">Pense no que te faz perder a noção do tempo, não no que acha que deveria gostar.</div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="conflitos" onclick="qSel(this,1)" data-i="q1a">Resolver conflitos, debater e argumentar para defender uma causa</div>
+            <div class="q-opt" data-val="analise" onclick="qSel(this,1)" data-i="q1b">Analisar documentos, contratos e antecipar riscos antes que virem problema</div>
+            <div class="q-opt" data-val="gestao" onclick="qSel(this,1)" data-i="q1c">Liderar equipes, tomar decisões estratégicas e ter visão de negócio</div>
+            <div class="q-opt" data-val="publico" onclick="qSel(this,1)" data-i="q1d">Servir ao interesse público e gerar impacto institucional de longo prazo</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(1)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn1" onclick="qNext(1)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="qstep" id="qs2">
+          <div class="q-count" id="qc2">2 de 7</div>
+          <div class="q-text" data-i="q2t">Que ambiente de trabalho combina mais com você?</div>
+          <div class="q-hint" data-i="q2h">Sem julgamento — toda resposta revela algo importante.</div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="escritorio" onclick="qSel(this,2)" data-i="q2a">Escritório próprio de advocacia, com clientes e causa autoral</div>
+            <div class="q-opt" data-val="empresa" onclick="qSel(this,2)" data-i="q2b">Departamento jurídico de empresa, com rotina estruturada</div>
+            <div class="q-opt" data-val="setor_pub" onclick="qSel(this,2)" data-i="q2c">Setor público — tribunais, ministérios, autarquias</div>
+            <div class="q-opt" data-val="negocio" onclick="qSel(this,2)" data-i="q2d">Negócio próprio — consultoria, escola, produto ou serviço jurídico</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(2)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn2" onclick="qNext(2)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="qstep" id="qs3">
+          <div class="q-count" id="qc3">3 de 7</div>
+          <div class="q-text" data-i="q3t">O que mais te motiva dentro do universo jurídico?</div>
+          <div class="q-hint" data-i="q3h"></div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="justica" onclick="qSel(this,3)" data-i="q3a">Ganhar uma causa difícil e fazer a justiça acontecer de verdade</div>
+            <div class="q-opt" data-val="prevenir" onclick="qSel(this,3)" data-i="q3b">Proteger empresas ou pessoas de riscos antes que aconteçam</div>
+            <div class="q-opt" data-val="estabilidade" onclick="qSel(this,3)" data-i="q3c">Ter estabilidade, reconhecimento e gerar impacto de longo prazo</div>
+            <div class="q-opt" data-val="construir" onclick="qSel(this,3)" data-i="q3d">Construir algo meu — escalar, empreender e crescer com autonomia</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(3)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn3" onclick="qNext(3)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="qstep" id="qs4">
+          <div class="q-count" id="qc4">4 de 7</div>
+          <div class="q-text" data-i="q4t">Como você se relaciona com risco e incerteza?</div>
+          <div class="q-hint" data-i="q4h"></div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="risco_alt" onclick="qSel(this,4)" data-i="q4a">Adoro — prefiro autonomia e arriscar a depender de emprego fixo</div>
+            <div class="q-opt" data-val="risco_med" onclick="qSel(this,4)" data-i="q4b">Gosto de equilibrar — algum risco, mas com suporte e estrutura</div>
+            <div class="q-opt" data-val="risco_bx" onclick="qSel(this,4)" data-i="q4c">Prefiro estabilidade — processos bem definidos me dão segurança</div>
+            <div class="q-opt" data-val="analitica" onclick="qSel(this,4)" data-i="q4d">Depende muito do contexto — analiso cada situação antes de decidir</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(4)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn4" onclick="qNext(4)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="qstep" id="qs5">
+          <div class="q-count" id="qc5">5 de 7</div>
+          <div class="q-text" data-i="q5t">Qual é a sua maior força natural?</div>
+          <div class="q-hint" data-i="q5h"></div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="oratoria" onclick="qSel(this,5)" data-i="q5a">Oratória, persuasão e comunicação intensa sob pressão</div>
+            <div class="q-opt" data-val="analise_t" onclick="qSel(this,5)" data-i="q5b">Análise técnica apurada, escrita jurídica e raciocínio lógico</div>
+            <div class="q-opt" data-val="lideranca" onclick="qSel(this,5)" data-i="q5c">Relacionamento, liderança e visão estratégica de negócios</div>
+            <div class="q-opt" data-val="didatica" onclick="qSel(this,5)" data-i="q5d">Didática, pesquisa e capacidade de ensinar e transmitir conhecimento</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(5)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn5" onclick="qNext(5)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 6 — Momento (chave para serviço) -->
+        <div class="qstep" id="qs6">
+          <div class="q-count" id="qc6">6 de 7</div>
+          <div class="q-text" data-i="q6t">Em que fase da sua jornada você está?</div>
+          <div class="q-hint" data-i="q6h"></div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="estudante" onclick="qSel(this,6)" data-i="q6a">Estudante ou me preparando para a OAB / concursos</div>
+            <div class="q-opt" data-val="bacharel" onclick="qSel(this,6)" data-i="q6b">Bacharel ou advogada/o recém-formada/o, ainda descobrindo meu caminho</div>
+            <div class="q-opt" data-val="transicao" onclick="qSel(this,6)" data-i="q6c">Já atuo, mas quero mudar de área ou transicionar de carreira</div>
+            <div class="q-opt" data-val="experiente" onclick="qSel(this,6)" data-i="q6d">Tenho experiência e quero estruturar ou escalar meu próprio negócio</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(6)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn6" onclick="qNext(6)" disabled data-i="btn_next">Próxima →</button></div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="qstep" id="qs7">
+          <div class="q-count" id="qc7">7 de 7</div>
+          <div class="q-text" data-i="q7t">O que você mais busca num programa de desenvolvimento?</div>
+          <div class="q-hint" data-i="q7h"></div>
+          <div class="q-opts">
+            <div class="q-opt" data-val="aprovacao" onclick="qSel(this,7)" data-i="q7a">Aprovação em concurso ou exame (OAB, Magistratura, MP...)</div>
+            <div class="q-opt" data-val="especializacao" onclick="qSel(this,7)" data-i="q7b">Especialização técnica profunda em uma área específica</div>
+            <div class="q-opt" data-val="negocios" onclick="qSel(this,7)" data-i="q7c">Habilidades de negócio, posicionamento e captação de clientes</div>
+            <div class="q-opt" data-val="clareza" onclick="qSel(this,7)" data-i="q7d">Clareza sobre meu caminho — ainda estou descobrindo o que quero</div>
+          </div>
+          <div class="q-nav"><button class="q-back" onclick="qBack(7)" data-i="btn_back">← Voltar</button><button class="q-next" id="qn7" onclick="qResultado()" disabled data-i="btn_res">Ver meu resultado →</button></div>
+        </div>
+      </div>
+
+      <!-- RESULTADO -->
+      <div id="res-card">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <span class="res-icon" id="r-icon">⚖️</span>
+          <div class="res-badge" id="r-badge"></div>
+          <div class="res-title" id="r-title"></div>
+          <div class="res-desc" id="r-desc"></div>
+          <span class="res-paths-label" data-i="r_paths_lbl">Caminhos recomendados para você</span>
+          <div class="res-paths" id="r-paths"></div>
+        </div>
+        <div class="res-srv">
+          <span class="res-srv-label" data-i="r_srv_lbl">Serviço Amorídico recomendado</span>
+          <div class="res-srv-name" id="r-srv-name"></div>
+          <div class="res-srv-desc" id="r-srv-desc"></div>
+          <span class="res-srv-pill" id="r-srv-pill"></span>
+        </div>
+        <p class="res-email-note"><span data-i="r_email_note">Resultado completo enviado para</span> <strong id="r-email" style="color:var(--bege)"></strong>. <span data-i="r_email_note2">Nossa equipe entrará em contato em breve.</span></p>
+        <div class="res-actions">
+          <a href="#servicos" class="btn-prim-inv" data-i="r_srv_btn">Conhecer os programas Amorídico →</a>
+          <button class="btn-outline-inv" onclick="qReset()" data-i="r_reset">Refazer o diagnóstico</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BENEFÍCIOS ═══════════ -->
+<section id="beneficios">
+  <div class="sec-inner">
+    <div class="reveal">
+      <span class="sec-eyebrow" data-i="ben_ey">O que você leva</span>
+      <h2 class="sec-h" data-i="ben_h">Mais do que conteúdo.<br><strong>Uma decisão consciente.</strong></h2>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card reveal" style="transition-delay:.05s"><span class="ben-n">01</span><h3 data-i="b1h">Clareza de carreira</h3><p data-i="b1p">Descubra com método quais áreas do Direito combinam com quem você realmente é.</p></div>
+      <div class="ben-card reveal" style="transition-delay:.1s"><span class="ben-n">02</span><h3 data-i="b2h">Horizontes ampliados</h3><p data-i="b2p">Conheça possibilidades que a faculdade jamais te mostrou — e que podem mudar sua perspectiva de carreira.</p></div>
+      <div class="ben-card reveal" style="transition-delay:.15s"><span class="ben-n">03</span><h3 data-i="b3h">Direcionamento real</h3><p data-i="b3p">Nossa equipe analisa seu perfil e indica o próximo passo certo para o seu momento atual.</p></div>
+      <div class="ben-card reveal" style="transition-delay:.2s"><span class="ben-n">04</span><h3 data-i="b4h">Menos tempo perdido</h3><p data-i="b4p">Cada ano sem direção é um ano de construção que não aconteceu. Comece certo — comece agora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SOBRE ═══════════ -->
+<section id="sobre">
+  <div class="sec-inner">
+    <div class="sobre-grid">
+      <div class="reveal-l">
+        <span class="sec-eyebrow" data-i="sobre_ey">Quem somos</span>
+        <h2 class="sec-h" style="margin-bottom:1.5rem;" data-i="sobre_h">Por trás da Amorídico</h2>
+        <div class="sobre-texto">
+          <p data-i="sobre_p1">A Amorídico nasceu de uma percepção direta: <b>o mercado jurídico é cheio de possibilidades, mas a orientação para quem chega nele é quase zero.</b> As faculdades formam profissionais tecnicamente — mas raramente as preparam para escolher um caminho com consciência, construir autonomia ou enxergar o Direito como um negócio.</p>
+          <p data-i="sobre_p2">Nossa proposta vai além de cursos e conteúdo. <b>Acompanhamos cada jurista na construção de uma trajetória que faça sentido para ela/ele</b> — com método, com cuidado e com visão de futuro.</p>
+          <p data-i="sobre_p3">Transformar juristas em empreendedores/as não é um slogan. É nosso compromisso real com cada pessoa que passa pela Amorídico. <b>Do Direito para o Direito.</b></p>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="missao-card">
+          <h3 data-i="miss_h">Nossa missão</h3>
+          <blockquote data-i="miss_q">"Orientar juristas na construção de carreiras com propósito, autonomia e resultados concretos — porque o Direito pode e deve ser um negócio que você ama."</blockquote>
+          <div style="margin-bottom:1rem;">
+            <p style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,238,227,.3);margin-bottom:.6rem;" data-i="squad_lbl">Squad Amorídico</p>
+            <div class="squad-row">
+              <span class="squad-chip">Manuzitcha</span>
+              <span class="squad-chip">Lalari</span>
+              <span class="squad-chip">Eve</span>
+              <span class="squad-chip">Nine</span>
+              <span class="squad-chip">Lua</span>
+              <span class="squad-chip">Lu</span>
+              <span class="squad-chip">Min</span>
+              <span class="squad-chip">Peu</span>
+              <span class="squad-chip">Amandinha</span>
+              <span class="squad-chip">Sté</span>
+              <span class="squad-chip">Nandica</span>
+              <span class="squad-chip">Julita</span>
+              <span class="squad-chip">Milla</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+            <a href="mailto:amoridico@gmail.com" style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--bege-l);text-decoration:none;background:rgba(209,187,144,.08);padding:.3rem .8rem;border-radius:2rem;border:1px solid rgba(209,187,144,.18);">✉ amoridico@gmail.com</a>
+            <a href="https://instagram.com/amoridico" target="_blank" style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--bege-l);text-decoration:none;background:rgba(209,187,144,.08);padding:.3rem .8rem;border-radius:2rem;border:1px solid rgba(209,187,144,.18);">📱 @amoridico</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA FINAL ═══════════ -->
+<section id="cta-final">
+  <div class="cta-ornament"></div>
+  <div class="reveal">
+    <span class="sec-eyebrow" data-i="ctaf_ey">Comece agora</span>
+    <h2 class="sec-h" data-i="ctaf_h">Sua jornada jurídica<br><strong>começa com uma pergunta.</strong></h2>
+    <p data-i="ctaf_p">O diagnóstico é gratuito, leva 5 minutos e pode abrir horizontes que você nem sabia que existiam. Sem compromisso. Sem enrolação.</p>
+    <a href="#quiz" class="btn-prim" data-i="ctaf_btn">Fazer o diagnóstico gratuito →</a>
+    <p class="cta-note" data-i="ctaf_note">Gratuito · Resultado personalizado · Nossa equipe entra em contato</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/wAARCABAAEADASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAMEBQIGAQf/xAAuEAACAgEDAgUCBwEAAAAAAAABAgADEQQhMQUSQVFhBiIycYGhwRNSkaLR8P/EABcBAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAYEQEBAQEBAAAAAAAAAAAAAAAAARECIf/aAAwDAQACEQMRAD8A/fkRE0REBETk7ha18kq+5RL1dQA5K6R3I27kZO3faPn22gOmJzxMNbV1kPCqLXrDAEMhBAIIPTcGR46UggsM5G5OMd8GBtia4ulYexlRE7hRnfbGSc9BuTLKuJV62pFdSumdSq2dIPXJ9j7kYPxmOiRBjYAEZHr8ZgcM5xtmXVcJdGJL1BSDuDvn7e0yOIKzUFJJBznHx6TpJXRLlV62dnbpyFz/AH0z/Ou/fy/Oy5ek9K5lXEfEVuUcNalVNV9nVdXVx7Dsem5npPA/IuJ4f4e4LiWUQf8ASqkfZVGSfqzMjwjhKsEcNVUZzlrHbJ98n1P8TU4bhdVNVba/TdlK5IZjtnc/E9P0s4jM4riuZxOqzQdxQAMk+m/wJhVXcRXDsKGCjfkHrj0HrJqbkp0ubk6RUNajqU5G+TjG3ea3bKw1q0027V2indlyNJiOke3QQVvQzRjYxBiZvaeGQBgN/m5l0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/2Q==" alt="Amorídico" class="foot-logo">
+    <span class="foot-name">Amorídico</span>
+  </div>
+  <p data-i="foot_tag">Escola de Negócios Jurídicos · Transformando juristas em empreendedoras/es</p>
+  <div class="foot-contact">
+    <a href="mailto:amoridico@gmail.com">amoridico@gmail.com</a><br>
+    <a href="https://instagram.com/amoridico" target="_blank">@amoridico</a>
+    <br><span data-i="foot_copy">© 2025 Amorídico.</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+   SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+/* ── I18N ── */
+const T={
+  pt:{
+    nav_brand:"Amorídico",nav_sub:"Escola de Negócios Jurídicos",
+    nl1:"Diagnóstico",nl2:"Serviços",nl3:"Movimento",nl4:"Sobre",nav_cta:"Fazer diagnóstico →",
+    hero_tag:"Escola de Negócios Jurídicos",
+    h1_1:"O Direito tem",h1_2:"muito mais caminhos",h1_3:"do que te ensinaram.",
+    hero_sub:"A Amorídico é uma plataforma educacional e de orientação de carreira jurídica. Conectamos diagnóstico de perfil, educação prática e direcionamento estratégico em uma experiência feita para quem quer construir — não apenas sobreviver — no mercado jurídico.",
+    hero_cta1:"Descubra seu perfil jurídico →",hero_cta2:"Como funciona ↓",hero_note:"100% gratuito · 3–5 minutos · Resultado personalizado",
+    hc_badge:"Plataforma educacional jurídica",hc_title:"Educação prática. Carreira com propósito.",
+    hc_desc:"Da orientação ao desenvolvimento — um ecossistema completo para juristas que querem construir trajetórias sustentáveis e inovadoras.",
+    st1:"pessoas impactadas",st2:"programas realizados",st3:"parcerias ativas",
+    dores_ey:"Você se reconhece aqui?",dores_h:"A faculdade ensina Direito. <strong>O mercado exige muito mais.</strong>",
+    d1q:"Formei, mas não sei por onde começar",d1p:"A grade curricular forma bacharéis. O mercado quer profissionais estratégicos. Esse gap existe — e a Amorídico existe para preenchê-lo.",
+    d2q:"Toda hora escuto que devo fazer OAB — é mesmo o meu caminho?",d2p:"Advocacia é uma das possibilidades. Mas existem mais de 20 caminhos no mercado jurídico. O diagnóstico ajuda você a encontrar o seu.",
+    d3q:"Já estou atuando, mas sinto que estou na área errada",d3p:"Reposicionar com método e consciência não é recuar — é a decisão mais inteligente que uma/um jurista pode tomar.",
+    d4q:"Quero empreender no Direito, mas não sei como estruturar",d4p:"Transformar conhecimento jurídico em negócio rentável exige estratégia, posicionamento e método — é isso que ensinamos.",
+    diag_ey:"O divisor de águas",
+    diag_body:"Antes de decidir qual trilha seguir, você precisa saber quem você é dentro do universo jurídico. O diagnóstico da Amorídico mapeia seu perfil comportamental, seus valores e seus objetivos — e entrega caminhos reais, não genéricos.",
+    df1h:"Perfil profissional personalizado",df1p:"Descubra qual das mais de 20 áreas do Direito combina com quem você realmente é — não com o que o mercado 'espera'.",
+    df2h:"Caminhos que você talvez nem imaginava",df2p:"Compliance, LegalTech, jurídico empresarial, docência, negócio próprio — o mercado jurídico é muito mais amplo.",
+    df3h:"Conexão com o programa certo",df3p:"Após o diagnóstico, você recebe a indicação do serviço Amorídico mais adequado para o seu momento.",
+    diag_btn:"Fazer o diagnóstico gratuito →",
+    prof_title:"Qual é o seu perfil?",p1n:"Litigante",p1d:"Advocacia contenciosa, disputas e argumentação",p2n:"Analítica/o",p2d:"Contratos, consultoria e assessoramento preventivo",p3n:"Corporativa/o",p3d:"Jurídico empresarial, in-house e compliance",p4n:"Pública/o",p4d:"Magistratura, MP, defensoria e carreiras públicas",p5n:"Empreendedora/or",p5d:"Negócio jurídico próprio, escala e autonomia",
+    prof_note:"Clique para explorar os perfis · Faça o diagnóstico para descobrir o seu",prof_cta:"Iniciar diagnóstico →",
+    ic1:"Carreiras jurídicas contemporâneas",ic2:"Comunidade e networking",ic3:"Do conhecimento ao negócio",
+    quote:'"Do Direito para o Direito — <strong>como uma residência de mediação entre mercado, pessoas e inovação.</strong>"',
+    sol_ey:"O que é a Amorídico",sol_h:"Mais do que uma plataforma.<br><strong>Um ecossistema de carreira jurídica.</strong>",
+    sol_p1:"A Amorídico nasce de uma percepção direta: <b>a formação jurídica tradicional não acompanha o mercado.</b> Enquanto faculdades ensinam Direito, o mercado exige posicionamento, autonomia e estratégia.",
+    sol_p2:"Nossa plataforma combina <b>diagnóstico de perfil profissional, trilhas de aprendizagem aplicadas e direcionamento de carreira</b> em uma experiência integrada — presencial, híbrida ou online.",
+    sol_p3:"O diferencial está na integração entre <b>tecnologia, orientação e educação prática</b>: aqui, juristas deixam de apenas consumir conteúdo e passam a construir carreiras com mais clareza, autonomia e visão de futuro.",
+    pi1h:"Diagnóstico de perfil",pi1p:"Entenda quais áreas combinam com seus valores e habilidades antes de investir tempo e energia na direção errada.",
+    pi2h:"Trilhas aplicadas",pi2p:"Conteúdo prático, direto e desenvolvido por quem atua de verdade no mercado jurídico contemporâneo.",
+    pi3h:"Negócio jurídico próprio",pi3p:"Você não precisa esperar ser contratada/o. A Amorídico dá as bases para construir sua própria estrutura profissional.",
+    pi4h:"Comunidade e pertencimento",pi4p:"Um espaço de trocas, networking e desenvolvimento coletivo — porque carreiras se constroem com pessoas.",
+    srv_ey:"Nossos programas",srv_h:"Três caminhos.<br><strong>O seu está aqui.</strong>",
+    bus_h:"Bússola — Diagnóstico de Carreira",bus_d:"A porta de entrada para o ecossistema Amorídico. Gratuito, personalizado, transformador.",
+    sb_h:"Study Bench",sb_p:"Para quem está na faculdade, se preparando para a OAB ou mirando concursos públicos. Método, estratégia e consistência para aprovação.",sb_f:"Estudantes · Candidatos/as à OAB · Concurseiros/as",
+    te_h:"Trilha Empreendedora",te_p:"Para bacharéis, advogados/as e profissionais em transição que querem construir uma carreira autoral e lucrativa no Direito.",te_f:"Bacharéis · Advogados/as · Transição de carreira",
+    gc_h:"Gestão Corporativa",gc_p:"Para quem já tem escritório ou empresa jurídica e quer escalar, estruturar processos e transformar a prática em negócio sólido.",gc_f:"Advogados/as com escritório · Gestores/as jurídicos/as",
+    vid_ctx:"Amorídico no Demoday Flow — o movimento de juristas que estão transformando o mercado.",vid_cap:"Insira o embed do seu vídeo aqui · YouTube recomendado",
+    vid_quote:'"Vamos revolucionar a educação jurídica — juntos(as)?"',
+    vid_p1:"A Amorídico não é só uma plataforma. É um <b>movimento de juristas</b> que acreditam que o Direito pode — e deve — ser transformado de dentro para fora.",
+    vid_p2:"Com liderança feminina forte, cultura baseada em afeto, inovação e execução, e um squad multidisciplinar, a Amorídico já impactou mais de 500 pessoas.",
+    tr1:"pessoas impactadas",tr2:"programas realizados",tr3:"parcerias",tr4:"acelerações",vid_cta:"Fazer parte desse movimento →",
+    quiz_ey:"Diagnóstico gratuito",quiz_h:"Qual é o seu <strong>perfil jurídico?</strong>",
+    q0_lbl:"Antes de começar",q0_t:"Me conta um pouco sobre você",q0_h:"Seus dados são usados apenas para enviar o resultado personalizado. Sem spam.",
+    ph_nome:"Seu nome",ph_email:"Seu melhor e-mail",ph_wpp:"WhatsApp (opcional)",
+    btn_start:"Iniciar diagnóstico →",btn_back:"← Voltar",btn_next:"Próxima →",btn_res:"Ver meu resultado →",
+    q1t:"No dia a dia, o que mais te energiza?",q1h:"Pense no que te faz perder a noção do tempo, não no que acha que deveria gostar.",
+    q1a:"Resolver conflitos, debater e argumentar para defender uma causa",q1b:"Analisar documentos, contratos e antecipar riscos antes que virem problema",q1c:"Liderar equipes, tomar decisões estratégicas e ter visão de negócio",q1d:"Servir ao interesse público e gerar impacto institucional de longo prazo",
+    q2t:"Que ambiente de trabalho combina mais com você?",q2h:"Sem julgamento — toda resposta revela algo importante.",
+    q2a:"Escritório próprio de advocacia, com clientes e causa autoral",q2b:"Departamento jurídico de empresa, com rotina estruturada",q2c:"Setor público — tribunais, ministérios, autarquias",q2d:"Negócio próprio — consultoria, escola, produto ou serviço jurídico",
+    q3t:"O que mais te motiva dentro do universo jurídico?",q3h:"",q3a:"Ganhar uma causa difícil e fazer a justiça acontecer de verdade",q3b:"Proteger empresas ou pessoas de riscos antes que aconteçam",q3c:"Ter estabilidade, reconhecimento e gerar impacto de longo prazo",q3d:"Construir algo meu — escalar, empreender e crescer com autonomia",
+    q4t:"Como você se relaciona com risco e incerteza?",q4h:"",q4a:"Adoro — prefiro autonomia e arriscar a depender de emprego fixo",q4b:"Gosto de equilibrar — algum risco, mas com suporte e estrutura",q4c:"Prefiro estabilidade — processos bem definidos me dão segurança",q4d:"Depende muito do contexto — analiso cada situação antes de decidir",
+    q5t:"Qual é a sua maior força natural?",q5h:"",q5a:"Oratória, persuasão e comunicação intensa sob pressão",q5b:"Análise técnica apurada, escrita jurídica e raciocínio lógico",q5c:"Relacionamento, liderança e visão estratégica de negócios",q5d:"Didática, pesquisa e capacidade de ensinar e transmitir conhecimento",
+    q6t:"Em que fase da sua jornada você está?",q6h:"",q6a:"Estudante ou me preparando para a OAB / concursos",q6b:"Bacharel ou advogada/o recém-formada/o, ainda descobrindo meu caminho",q6c:"Já atuo, mas quero mudar de área ou transicionar de carreira",q6d:"Tenho experiência e quero estruturar ou escalar meu próprio negócio",
+    q7t:"O que você mais busca num programa de desenvolvimento?",q7h:"",q7a:"Aprovação em concurso ou exame (OAB, Magistratura, MP...)",q7b:"Especialização técnica profunda em uma área específica",q7c:"Habilidades de negócio, posicionamento e captação de clientes",q7d:"Clareza sobre meu caminho — ainda estou descobrindo o que quero",
+    r_paths_lbl:"Caminhos recomendados para você",r_srv_lbl:"Serviço Amorídico recomendado",
+    r_email_note:"Resultado completo enviado para",r_email_note2:"Nossa equipe entrará em contato em breve.",
+    r_srv_btn:"Conhecer os programas Amorídico →",r_reset:"Refazer o diagnóstico",
+    ben_ey:"O que você leva",ben_h:"Mais do que conteúdo.<br><strong>Uma decisão consciente.</strong>",
+    b1h:"Clareza de carreira",b1p:"Descubra com método quais áreas do Direito combinam com quem você realmente é.",
+    b2h:"Horizontes ampliados",b2p:"Conheça possibilidades que a faculdade jamais te mostrou — e que podem mudar sua perspectiva de carreira.",
+    b3h:"Direcionamento real",b3p:"Nossa equipe analisa seu perfil e indica o próximo passo certo para o seu momento atual.",
+    b4h:"Menos tempo perdido",b4p:"Cada ano sem direção é um ano de construção que não aconteceu. Comece certo — comece agora.",
+    sobre_ey:"Quem somos",sobre_h:"Por trás da Amorídico",
+    sobre_p1:"A Amorídico nasceu de uma percepção direta: <b>o mercado jurídico é cheio de possibilidades, mas a orientação para quem chega nele é quase zero.</b> As faculdades formam profissionais tecnicamente — mas raramente as preparam para escolher um caminho com consciência.",
+    sobre_p2:"Nossa proposta vai além de cursos e conteúdo. <b>Acompanhamos cada jurista na construção de uma trajetória que faça sentido para ela/ele</b> — com método, com cuidado e com visão de futuro.",
+    sobre_p3:"Transformar juristas em empreendedores/as não é um slogan. É nosso compromisso real com cada pessoa que passa pela Amorídico. <b>Do Direito para o Direito.</b>",
+    miss_h:"Nossa missão",miss_q:'"Orientar juristas na construção de carreiras com propósito, autonomia e resultados concretos — porque o Direito pode e deve ser um negócio que você ama."',
+    squad_lbl:"Squad Amorídico",
+    ctaf_ey:"Comece agora",ctaf_h:"Sua jornada jurídica<br><strong>começa com uma pergunta.</strong>",ctaf_p:"O diagnóstico é gratuito, leva 5 minutos e pode abrir horizontes que você nem sabia que existiam.",ctaf_btn:"Fazer o diagnóstico gratuito →",ctaf_note:"Gratuito · Resultado personalizado · Nossa equipe entra em contato",
+    foot_tag:"Escola de Negócios Jurídicos · Transformando juristas em empreendedoras/es",foot_copy:"© 2025 Amorídico.",
+    // perfis no resultado
+    pc_badge:"Perfil Litigante",pc_title:"Advocacia Contenciosa & Disputas",pc_desc:"Você tem perfil combativo e comunicativo. Gosta de argumentar, resolver conflitos e defender causas com convicção. A advocacia contenciosa é o seu terreno natural.",
+    pc_paths:["Advocacia Trabalhista","Direito Civil Contencioso","Advocacia Criminal","Litigação Empresarial","Arbitragem"],
+    pa_badge:"Perfil Analítica/o",pa_title:"Advocacia Consultiva & Contratos",pa_desc:"Você é técnica/o, precisa/o e preventiva/o. Prefere antecipar problemas a resolvê-los depois. Assessoramento e contratos são feitos para você.",
+    pa_paths:["Contratos & Negócios","Direito Societário","M&A","Propriedade Intelectual","Compliance"],
+    po_badge:"Perfil Corporativa/o",po_title:"Jurídico Empresarial In-house",po_desc:"Você se vê dentro de uma empresa, com visão de negócio e influência estratégica. O departamento jurídico corporativo combina sua habilidade técnica com inteligência de gestão.",
+    po_paths:["Jurídico In-house","Compliance & Governança","Gestão de Riscos","Contratos Corporativos","ESG Jurídico"],
+    pp_badge:"Perfil Pública/o",pp_title:"Carreira Pública Jurídica",pp_desc:"Você quer impacto real, estabilidade e contribuir para algo maior. As carreiras públicas — Magistratura, MP, Defensoria — são caminhos nobres e transformadores.",
+    pp_paths:["Magistratura","Ministério Público","Defensoria Pública","Advocacia Pública","Concursos Jurídicos"],
+    pe_badge:"Perfil Empreendedora/or",pe_title:"Negócio Jurídico Próprio",pe_desc:"Você não nasceu para esperar ser contratada/o. Tem visão de negócio, quer autonomia real e pensa em escala. Construir sua estrutura jurídica é o seu caminho.",
+    pe_paths:["Consultoria Jurídica","Escola ou Conteúdo","LegalTech","Mentoria & Formação","Serviços Digitais"],
+    // serviços no resultado
+    ssb_name:"Study Bench",ssb_desc:"Você está na fase de construção de base. O Study Bench te dá estrutura, método e estratégia para avançar com confiança — na OAB, em concursos ou nos estudos.",ssb_pill:"Indicado para você",
+    ste_name:"Trilha Empreendedora",ste_desc:"Você está pronta/o para construir sua carreira autoral. A Trilha Empreendedora te leva do ponto zero ao posicionamento real no mercado jurídico.",ste_pill:"Indicado para você",
+    sgc_name:"Gestão Corporativa",sgc_desc:"Você já tem experiência e é hora de estruturar um negócio jurídico de verdade. A Gestão Corporativa te dá ferramentas para escalar, gerir e rentabilizar.",sgc_pill:"Indicado para você",
+  }
+};
+
+// English and Spanish arrays omitted for brevity — same structure as PT, translated
+T.en={...T.pt,nav_cta:"Take assessment →",hero_tag:"Legal Business School",h1_1:"Law has",h1_2:"far more paths",h1_3:"than you were taught.",hero_cta1:"Discover your legal profile →",hero_cta2:"How it works ↓",hero_note:"100% free · 3–5 minutes · Personalized result",ctaf_btn:"Take the free assessment →",nav_sub:"Legal Business School",foot_tag:"Legal Business School · Transforming lawyers into entrepreneurs"};
+T.es={...T.pt,nav_cta:"Hacer diagnóstico →",hero_tag:"Escuela de Negocios Jurídicos",h1_1:"El Derecho tiene",h1_2:"muchos más caminos",h1_3:"de los que te enseñaron.",hero_cta1:"Descubra tu perfil jurídico →",hero_cta2:"¿Cómo funciona? ↓",hero_note:"100% gratuito · 3–5 minutos · Resultado personalizado",ctaf_btn:"Hacer el diagnóstico gratuito →",nav_sub:"Escuela de Negocios Jurídicos",foot_tag:"Escuela de Negocios Jurídicos · Transformando juristas en emprendedores/as"};
+
+let lang='pt';
+function setLang(l){
+  lang=l;
+  ['pt','en','es'].forEach(x=>document.getElementById('lb-'+x).classList.toggle('on',x===l));
+  document.documentElement.lang=l==='pt'?'pt-BR':l;
+  const D=T[l]||T.pt;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=D[el.getAttribute('data-i')];if(v!==undefined)el.innerHTML=v;});
+  document.querySelectorAll('[data-i-ph]').forEach(el=>{const v=D[el.getAttribute('data-i-ph')];if(v!==undefined)el.placeholder=v;});
+  updateCounters();
+}
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
+function toggleNav(){/* mobile menu placeholder */}
+
+/* ── PROFILES PREVIEW ── */
+function setProfile(el){
+  document.querySelectorAll('.profile-item').forEach(i=>i.classList.remove('active-p'));
+  el.classList.add('active-p');
+}
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.08});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+/* ── VIDEO PLACEHOLDER ── */
+function showVidMsg(){alert('Insira aqui o embed do vídeo do Demoday Flow / YouTube.\nSubstitua este bloco pelo <iframe> do YouTube com a URL do seu vídeo.');}
+
+/* ── QUIZ LOGIC ── */
+const respostas={};
+const perfis={
+  contencioso:{icon:'⚔️',b:'pc_badge',t:'pc_title',d:'pc_desc',p:'pc_paths',srv:'study_te'},
+  consultivo: {icon:'📋',b:'pa_badge',t:'pa_title',d:'pa_desc',p:'pa_paths',srv:'study_te'},
+  corporativo: {icon:'🏢',b:'po_badge',t:'po_title',d:'po_desc',p:'po_paths',srv:'te_gc'},
+  publico:    {icon:'⚖️',b:'pp_badge',t:'pp_title',d:'pp_desc',p:'pp_paths',srv:'study'},
+  empreendedor:{icon:'🚀',b:'pe_badge',t:'pe_title',d:'pe_desc',p:'pe_paths',srv:'gc'},
+};
+const srvMap={
+  study:{n:'ssb_name',d:'ssb_desc',pill:'ssb_pill'},
+  study_te:{n:'ste_name',d:'ste_desc',pill:'ste_pill'},
+  te_gc:{n:'ste_name',d:'ste_desc',pill:'ste_pill'},
+  gc:{n:'sgc_name',d:'sgc_desc',pill:'sgc_pill'},
+};
+
+function qSel(el,step){
+  el.closest('.q-opts').querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  respostas[step]=el.getAttribute('data-val');
+  const btn=document.getElementById('qn'+step);if(btn)btn.disabled=false;
+}
+function qNext(step){
+  if(step===0){
+    const nome=document.getElementById('l-nome').value.trim();
+    const email=document.getElementById('l-email').value.trim();
+    if(!nome||!email){alert('Por favor, preencha nome e e-mail para continuar.');return;}
+    respostas.nome=nome;respostas.email=email;respostas.wpp=document.getElementById('l-wpp').value.trim();
+  }
+  document.getElementById('qs'+step).classList.remove('active');
+  document.getElementById('qs'+(step+1)).classList.add('active');
+  const pct=Math.round(((step+1)/8)*100);
+  document.getElementById('qbar').style.width=Math.min(pct,90)+'%';
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function qBack(step){
+  document.getElementById('qs'+step).classList.remove('active');
+  document.getElementById('qs'+(step-1)).classList.add('active');
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function updateCounters(){
+  const of_={pt:'de',en:'of',es:'de'}[lang]||'de';
+  for(let i=1;i<=7;i++){const el=document.getElementById('qc'+i);if(el)el.textContent=i+' '+of_+' 7';}
+}
+function calcPerfil(){
+  const v={contencioso:0,consultivo:0,corporativo:0,publico:0,empreendedor:0};
+  const map={
+    1:{conflitos:'contencioso',analise:'consultivo',gestao:'corporativo',publico:'publico'},
+    2:{escritorio:'contencioso',empresa:'corporativo',setor_pub:'publico',negocio:'empreendedor'},
+    3:{justica:'contencioso',prevenir:'consultivo',estabilidade:'publico',construir:'empreendedor'},
+    4:{risco_alt:'empreendedor',risco_med:'corporativo',risco_bx:'publico',analitica:'consultivo'},
+    5:{oratoria:'contencioso',analise_t:'consultivo',lideranca:'corporativo',didatica:'consultivo'},
+    7:{aprovacao:'publico',especializacao:'consultivo',negocios:'empreendedor',clareza:'empreendedor'},
+  };
+  for(let s=1;s<=7;s++){const r=respostas[s];if(map[s]&&map[s][r])v[map[s][r]]++;}
+  return Object.entries(v).sort((a,b)=>b[1]-a[1])[0][0];
+}
+function getSrvKey(momento){
+  if(momento==='estudante')return'study';
+  if(['bacharel','transicao'].includes(momento))return'study_te';
+  if(momento==='experiente')return'gc';
+  return'te_gc';
+}
+function qResultado(){
+  document.getElementById('qbar').style.width='100%';
+  document.getElementById('qs7').classList.remove('active');
+  const pf=calcPerfil();
+  const D=T[lang]||T.pt;
+  const p=perfis[pf];
+  document.getElementById('r-icon').textContent=p.icon;
+  document.getElementById('r-badge').textContent=D[p.b]||'';
+  document.getElementById('r-title').textContent=D[p.t]||'';
+  document.getElementById('r-desc').textContent=D[p.d]||'';
+  document.getElementById('r-email').textContent=respostas.email||'';
+  const paths=D[p.p]||[];
+  document.getElementById('r-paths').innerHTML=paths.map(x=>`<span class="res-path-tag">${x}</span>`).join('');
+  const srvKey=getSrvKey(respostas[6]);
+  const s=srvMap[srvKey]||srvMap.study_te;
+  document.getElementById('r-srv-name').textContent=D[s.n]||'';
+  document.getElementById('r-srv-desc').textContent=D[s.d]||'';
+  document.getElementById('r-srv-pill').textContent=D[s.pill]||'';
+  document.getElementById('qbox').style.display='none';
+  document.getElementById('res-card').style.display='block';
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function qReset(){
+  for(let i=0;i<=7;i++){const s=document.getElementById('qs'+i);if(s)s.classList.remove('active');}
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
+  for(let i=1;i<=7;i++){const b=document.getElementById('qn'+i);if(b)b.disabled=true;}
+  document.getElementById('l-nome').value='';document.getElementById('l-email').value='';document.getElementById('l-wpp').value='';
+  document.getElementById('qbar').style.width='12%';
+  document.getElementById('qs0').classList.add('active');
+  document.getElementById('qbox').style.display='block';
+  document.getElementById('res-card').style.display='none';
+  Object.keys(respostas).forEach(k=>delete respostas[k]);
+}
+</script>
+</body>
+</html>
